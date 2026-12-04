@@ -6,11 +6,11 @@
   <title>Brújula Política Personalizada</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #eef2f7;
       --card: #ffffff;
-      --text: #18202c;
-      --muted: #5b6778;
-      --border: #dfe5ee;
+      --text: #0f172a;
+      --muted: #556275;
+      --border: #dbe2ec;
       --izq: #2563eb;
       --der: #dc2626;
       --accent: #0f172a;
@@ -24,28 +24,32 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 0%, rgba(220, 38, 38, 0.08), transparent 36%),
+        var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-top: 62px;
-      padding-bottom: 40px;
+      padding-top: 72px;
+      padding-bottom: 44px;
     }
 
-    /* Cabecera fija ultracompacta */
+    /* Cabecera fija compacta con brújula en vivo */
     .sticky-bar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 54px;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      height: 60px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #ffffff;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       z-index: 1000;
       display: flex;
       align-items: center;
-      padding: 0 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      padding: 0 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
     }
 
     .sticky-inner {
@@ -57,16 +61,33 @@
       gap: 8px;
     }
 
+    .mini-compass {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1e293b, #090d16);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .needle-group {
+      transform-origin: 24px 24px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .side-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       flex-shrink: 0;
     }
 
-    .side-tag.izq { color: var(--izq); }
-    .side-tag.der { color: var(--der); }
+    .side-tag.izq { color: #60a5fa; }
+    .side-tag.der { color: #f87171; }
 
     .arrow-track-wrap {
       position: relative;
@@ -74,14 +95,14 @@
       height: 28px;
       display: flex;
       align-items: center;
-      min-width: 90px;
+      min-width: 76px;
     }
 
     .arrow-track {
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--izq) 0%, #94a3b8 50%, var(--der) 100%);
+      background: linear-gradient(90deg, var(--izq) 0%, #64748b 50%, var(--der) 100%);
       position: relative;
     }
 
@@ -94,7 +115,6 @@
       height: 14px;
       background: #ffffff;
       border-radius: 2px;
-      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
       pointer-events: none;
     }
 
@@ -116,8 +136,8 @@
       height: 0;
       border-left: 7px solid transparent;
       border-right: 7px solid transparent;
-      border-top: 9px solid var(--accent);
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+      border-top: 9px solid #fbbf24;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
     }
 
     .arrow-dot {
@@ -125,15 +145,15 @@
       height: 10px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2.5px solid var(--accent);
+      border: 2.5px solid #fbbf24;
       margin-top: -2px;
     }
 
     .readout-pill {
-      font-size: 11px;
-      font-weight: 700;
-      background: #f1f5f9;
-      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
       padding: 3px 7px;
       border-radius: 999px;
       white-space: nowrap;
@@ -143,7 +163,7 @@
     .counter-pill {
       font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
+      color: #cbd5e1;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -151,7 +171,67 @@
     .container {
       max-width: 760px;
       margin: 0 auto;
-      padding: 6px 12px 0;
+      padding: 4px 12px 0;
+    }
+
+    /* Cabecera visual compacta: con carácter pero sin ocupar media pantalla */
+    .hero-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1b2a4a 60%, #271c36 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .hero-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .hero-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .top-controls {
@@ -159,19 +239,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       flex-wrap: wrap;
     }
 
     .mini-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
     }
 
     .mode-switch {
       display: inline-flex;
-      background: #e2e8f0;
+      background: #dde4ee;
       padding: 2px;
       border-radius: 8px;
       gap: 2px;
@@ -196,8 +276,8 @@
 
     .progress-thin {
       width: 100%;
-      height: 4px;
-      background: #e2e8f0;
+      height: 5px;
+      background: #dbe2ec;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
@@ -206,7 +286,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--izq), var(--accent), var(--der));
       transition: width 0.25s ease;
     }
 
@@ -229,12 +309,12 @@
 
     .q-topic {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      color: #475569;
+      color: #334155;
       background: #f1f5f9;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
     }
 
@@ -323,6 +403,36 @@
 
     .btn-primary:hover:not(:disabled) {
       background: #1e293b;
+    }
+
+    /* Hueco limpio para anuncio entre test y bloque inferior */
+    .ad-banner-slot {
+      margin: 10px 0;
+      min-height: 62px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+    }
+
+    .ad-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .ad-placeholder-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
     }
 
     .result-card {
@@ -423,17 +533,6 @@
       gap: 8px;
     }
 
-    .ad-slot {
-      background: #f1f5f9;
-      border: 1px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-      font-size: 12px;
-      color: #475569;
-      font-weight: 600;
-    }
-
     .upsell-row {
       display: flex;
       flex-wrap: wrap;
@@ -464,9 +563,14 @@
     }
 
     @media (max-width: 480px) {
+      .hero-banner { padding: 10px 12px; gap: 8px; }
+      .hero-emblem { width: 38px; height: 38px; border-radius: 10px; }
+      .hero-title { font-size: 14px; }
+      .hero-sub { font-size: 11px; }
+      .hero-badge { font-size: 10px; padding: 4px 8px; }
       .q-text { font-size: 15px; }
       .opt-btn { font-size: 13px; padding: 8px 10px; }
-      .readout-pill { font-size: 10.5px; padding: 2px 6px; }
+      .readout-pill { font-size: 10px; padding: 2px 6px; }
     }
   </style>
 </head>
@@ -475,7 +579,7 @@
     CONFIGURACIÓN RÁPIDA DE MONETIZACIÓN:
     1. Sustituye STRIPE_PAYMENT_LINK por tu enlace real de pago de Stripe (ej. https://buy.stripe.com/...).
     2. Sustituye BOOK_AFFILIATE_LINKS por tus enlaces reales de afiliado (ej. Amazon Afiliados).
-    3. Cuando tengas aprobada tu cuenta de Google AdSense, reemplaza el bloque .ad-slot por tu código <ins class="adsbygoogle">...
+    3. Cuando tengas aprobada tu cuenta de Google AdSense, reemplaza el contenido de los bloques .ad-banner-slot por tu código <ins class="adsbygoogle">...
   -->
   <script>
     const MONETIZATION_CONFIG = {
@@ -490,6 +594,21 @@
 
   <header class="sticky-bar" aria-label="Indicador de orientación en tiempo real">
     <div class="sticky-inner">
+      <div class="mini-compass" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="28" height="28">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="2 3" />
+          <line x1="24" y1="5" x2="24" y2="9" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+          <line x1="24" y1="39" x2="24" y2="43" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+          <line x1="5" y1="24" x2="9" y2="24" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" />
+          <line x1="39" y1="24" x2="43" y2="24" stroke="#f87171" stroke-width="2" stroke-linecap="round" />
+          <g class="needle-group" id="compassNeedle">
+            <polygon points="24,10 28,24 24,22 20,24" fill="#fbbf24" />
+            <polygon points="24,38 28,24 24,26 20,24" fill="#64748b" />
+            <circle cx="24" cy="24" r="3" fill="#ffffff" />
+          </g>
+        </svg>
+      </div>
+
       <span class="side-tag izq">Izq</span>
       <div class="arrow-track-wrap">
         <div class="arrow-track">
@@ -507,8 +626,27 @@
   </header>
 
   <main class="container">
+    <section class="hero-banner" aria-label="Encabezado de la brújula política">
+      <div class="hero-left">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="30" height="30">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="#93c5fd" stroke-width="1.8" />
+            <circle cx="24" cy="24" r="13" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+            <polygon points="24,8 27.5,24 24,21.5 20.5,24" fill="#f87171" />
+            <polygon points="24,40 27.5,24 24,26.5 20.5,24" fill="#60a5fa" />
+            <circle cx="24" cy="24" r="3.2" fill="#fbbf24" />
+          </svg>
+        </div>
+        <div>
+          <div class="hero-title">Brújula Política Personalizada</div>
+          <div class="hero-sub">18 cuestiones · Aguja en vivo y mapa por bloques</div>
+        </div>
+      </div>
+      <span class="hero-badge" id="heroProfileBadge">Rumbo inicial</span>
+    </section>
+
     <div class="top-controls">
-      <span class="mini-title">Brújula Política · 18 cuestiones</span>
+      <span class="mini-title">Elige cómo avanzar</span>
       <div class="mode-switch" role="group" aria-label="Modo de vista">
         <button type="button" class="mode-btn active" id="modeStepBtn">Una a una</button>
         <button type="button" class="mode-btn" id="modeAllBtn">Ver todas (18)</button>
@@ -527,6 +665,12 @@
         <button type="button" class="btn" id="resetBtn">Reiniciar</button>
         <button type="button" class="btn btn-primary" id="finishBtn">Ver resultado</button>
       </div>
+    </div>
+
+    <!-- Espacio reservado para anuncio en vista del test -->
+    <div class="ad-banner-slot" id="adSlotMain">
+      <span class="ad-label">Publicidad</span>
+      <span class="ad-placeholder-text">Espacio reservado para anuncio (Google AdSense · 320×50 / adaptable)</span>
     </div>
 
     <section class="card result-card" id="resultSection">
@@ -556,7 +700,10 @@
       </div>
 
       <div class="monetization-box">
-        <div class="ad-slot">Espacio reservado — Banner Display (Google AdSense / Ezoic)</div>
+        <div class="ad-banner-slot" id="adSlotResult">
+          <span class="ad-label">Publicidad</span>
+          <span class="ad-placeholder-text">Espacio reservado para anuncio en resultados</span>
+        </div>
         <div class="upsell-row">
           <div>
             <strong>Informe detallado de perfil político (PDF)</strong> · Analiza tus cruces de respuestas y afinidades.
@@ -595,7 +742,7 @@
       {
         id: 2,
         block: "Fronteras y convivencia",
-        text: "Si un país vecino (como Marruecos) presiona en fronteras o acuerdos, ¿qué debe hacer el gobierno?",
+        text: "Si un país vecino presiona en fronteras o acuerdos, ¿qué debe hacer el gobierno?",
         options: [
           { label: "Mantener cooperación y ayudas económicas para estabilidad compartida", score: -2 },
           { label: "Negociar acuerdos bilaterales equilibrados sin romper relaciones", score: -1 },
@@ -617,10 +764,10 @@
       {
         id: 4,
         block: "Vivienda y propiedad",
-        text: "¿Qué papel debe jugar el Estado en vivienda asequible (p. ej., en torno a 100.000 €) y alquiler con opción a compra?",
+        text: "¿Qué papel debe jugar el Estado para facilitar el acceso a la vivienda y el alquiler con opción a compra?",
         options: [
           { label: "Gran parque público de alquiler social gestionado por el Estado", score: -2 },
-          { label: "Impulsar vivienda pública asequible y alquiler con opción a compra", score: 0 },
+          { label: "Impulsar vivienda pública asequible y alquiler con opción a compra según cada zona", score: 0 },
           { label: "Liberar suelo y bajar impuestos para que construyan empresas privadas", score: 1 },
           { label: "Que el Estado no construya; que el mercado fije precios sin intervenir", score: 2 }
         ]
@@ -630,8 +777,8 @@
         block: "Empresas y trabajo",
         text: "¿Cómo deben tributar autónomos y pequeñas empresas?",
         options: [
-          { label: "Aportación fija mínima y mayor presión fiscal a grandes beneficios", score: -1 },
-          { label: "Sin cuota ni impuestos si no hay beneficios; proporcional si se gana mucho", score: 0 },
+          { label: "Aportación proporcional y mayor presión fiscal a grandes beneficios", score: -1 },
+          { label: "Sin cuota ni impuestos si no hay beneficios; proporcional si se gana más", score: 0 },
           { label: "Cuota reducida de inicio y menos cargas fiscales para emprender", score: 1 },
           { label: "Impuestos bajos y uniformes para incentivar inversión y ahorro", score: 2 }
         ]
@@ -639,10 +786,10 @@
       {
         id: 6,
         block: "Empresas y trabajo",
-        text: "¿Qué opinas de la jubilación anticipada antes de los 67 en oficios duros (como albañilería)?",
+        text: "¿Qué opinas de la jubilación anticipada en oficios físicamente exigentes?",
         options: [
-          { label: "Permitirla con coeficientes reductores en trabajos físicos duros, igual que otros sectores", score: -1 },
-          { label: "Revisar edades de retiro según desgaste real del oficio (albañil, policía, etc.)", score: 0 },
+          { label: "Permitirla con coeficientes reductores en trabajos duros, igual que otros sectores", score: -1 },
+          { label: "Adaptar la edad de retiro según desgaste real del oficio y condiciones físicas", score: 0 },
           { label: "Sostener las pensiones fomentando empleo y retraso voluntario o planes privados", score: 1 },
           { label: "Vincular jubilación a esperanza de vida y potenciar capitalización individual", score: 2 }
         ]
@@ -652,8 +799,8 @@
         block: "Ayudas y empleo",
         text: "Sobre ayudas económicas frente a empleo público para quien está capacitado para trabajar:",
         options: [
-          { label: "Reforzar rentas y ayudas sociales universales o amplias", score: -2 },
-          { label: "Ayudas sólidas a familias monoparentales y necesitadas; empleo público según formación y ganas", score: 0 },
+          { label: "Reforzar rentas y ayudas sociales amplias o universales", score: -2 },
+          { label: "Ayudas sólidas a familias con más dificultades; empleo público según formación y ganas", score: 0 },
           { label: "Limitar ayudas sin contrapartida y fomentar empleo en el sector privado", score: 1 },
           { label: "Reducir subsidios y empleo público al mínimo; priorizar mérito y empresa privada", score: 2 }
         ]
@@ -661,11 +808,11 @@
       {
         id: 8,
         block: "Impuestos y sanidad",
-        text: "Si alguien gana por debajo de unos 35.000 €, ¿qué te parece sobre IRPF y descuentos de nómina?",
+        text: "En los impuestos sobre la renta y descuentos en nómina de salarios bajos y medios:",
         options: [
           { label: "Mantener progresividad fiscal para financiar servicios públicos redistributivos", score: -1 },
-          { label: "Cero IRPF o descuentos mínimos hasta ~35.000 € manteniendo servicios básicos", score: 0 },
-          { label: "Bajar IRPF y cotizaciones en rentas medias y bajas para subir el sueldo neto", score: 1 },
+          { label: "Aliviar o eximir de IRPF a las rentas más bajas manteniendo servicios básicos", score: 0 },
+          { label: "Bajar impuestos y cotizaciones en rentas medias y bajas para subir el sueldo neto", score: 1 },
           { label: "Bajada generalizada de impuestos a todas las rentas y reducción del gasto público", score: 2 }
         ]
       },
@@ -675,7 +822,7 @@
         text: "¿Cómo debe abordarse la sanidad pública?",
         options: [
           { label: "Mayor inversión pública y gestión 100% pública sin conciertos", score: -2 },
-          { label: "Más inversión en sanidad pública para pagar bien y retener a los mejores profesionales", score: -1 },
+          { label: "Más inversión en sanidad pública para dotar bien y retener a los profesionales", score: -1 },
           { label: "Mejorar eficiencia y permitir modelos mixtos con colaboración privada", score: 1 },
           { label: "Fomentar seguro privado y libre elección con menor peso presupuestario público", score: 2 }
         ]
@@ -697,7 +844,7 @@
         text: "¿Cómo financiarías mejoras en sanidad o bajadas de impuestos en nóminas?",
         options: [
           { label: "Subiendo impuestos a grandes fortunas, banca y grandes corporaciones", score: -2 },
-          { label: "Recortando gasto político superfluo y partidas exteriores antes que subir impuestos", score: 1 },
+          { label: "Recortando gasto político superfluo y partidas prescindibles antes que subir impuestos", score: 1 },
           { label: "Reduciendo gasto público estructural y tamaño de la administración", score: 2 },
           { label: "Combinando mayor control del fraude y ajuste de gasto corriente", score: 0 }
         ]
@@ -760,10 +907,10 @@
       {
         id: 17,
         block: "Vivienda y propiedad",
-        text: "Ante la subida del precio de la vivienda usada y el alquiler:",
+        text: "Ante la subida del precio de la vivienda y el alquiler:",
         options: [
           { label: "Intervenir alquileres y movilizar viviendas de grandes tenedores", score: -2 },
-          { label: "Construir vivienda asequible y alquiler con opción a compra para bajar precios", score: 0 },
+          { label: "Construir vivienda asequible y alquiler con opción a compra para moderar precios", score: 0 },
           { label: "Eliminar trabas urbanísticas y bajar impuestos a la compra y construcción", score: 1 },
           { label: "Dejar que oferta y demanda se ajusten sin regulación de precios", score: 2 }
         ]
@@ -795,6 +942,8 @@
     const modeStepBtn = document.getElementById("modeStepBtn");
     const modeAllBtn = document.getElementById("modeAllBtn");
     const dynamicArrow = document.getElementById("dynamicArrow");
+    const compassNeedle = document.getElementById("compassNeedle");
+    const heroProfileBadge = document.getElementById("heroProfileBadge");
     const liveReadout = document.getElementById("liveReadout");
     const liveCounter = document.getElementById("liveCounter");
     const progressFill = document.getElementById("progressFill");
@@ -816,7 +965,8 @@
           count: 0,
           netPercent: 0,
           mixPercent: 0,
-          label: "Centro (0%)"
+          label: "Centro (0%)",
+          badgeText: "Rumbo inicial"
         };
       }
 
@@ -841,15 +991,21 @@
       if (netPercent <= -12) label = `Izquierda ${Math.abs(netPercent)}%`;
       else if (netPercent >= 12) label = `Derecha ${netPercent}%`;
 
-      return { count, netPercent, mixPercent, label };
+      const badgeText = mixPercent >= 40 ? `Cruce ${mixPercent}%` : label;
+
+      return { count, netPercent, mixPercent, label, badgeText };
     }
 
     function updateHeaderAndProgress() {
-      const { count, netPercent, label } = computeMetrics();
+      const { count, netPercent, label, badgeText } = computeMetrics();
       const clamped = Math.max(-100, Math.min(100, netPercent));
       const leftPos = 50 + (clamped / 100) * 44;
       dynamicArrow.style.left = `${leftPos}%`;
 
+      const angle = (clamped / 100) * 75;
+      compassNeedle.style.transform = `rotate(${angle}deg)`;
+
+      heroProfileBadge.textContent = badgeText;
       liveReadout.textContent = label;
       liveCounter.textContent = `${count}/${QUESTIONS.length}`;
       progressFill.style.width = `${(count / QUESTIONS.length) * 100}%`;
