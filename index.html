@@ -490,14 +490,17 @@
     3. Cuando tengas aprobada tu cuenta de Google AdSense, reemplaza el contenido de los bloques .ad-banner-slot por tu código de anuncio.
   -->
   <script>
-    const MONETIZATION_CONFIG = {
-      stripePaymentLink: "",
-      bookAffiliateLinks: {
-        left: "#afiliado-izquierda",
-        right: "#afiliado-derecha",
-        hybrid: "#afiliado-hibrido"
-      }
-    };
+      const MONETIZATION_CONFIG = {
+    enabled: true,
+    priceLabel: '1,00 €',
+    stripePaymentLink: 'https://buy.stripe.com/9B6eVegbw50kfHv22dgUM00',
+    bookAffiliateLinks: {
+      left: "#afiliado-izquierda",
+      right: "#afiliado-derecha",
+      hybrid: "#afiliado-hibrido"
+    }
+  };
+
   </script>
 
   <main class="container">
